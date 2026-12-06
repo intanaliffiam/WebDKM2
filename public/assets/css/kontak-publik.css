@@ -1,0 +1,234 @@
+
+/* =========================================
+   KONTAK PUBLIK MASJID AL-MUJAHIDDIN
+========================================= */
+
+.kontak-publik-section {
+    background: #fbfcf9;
+    min-height: 75vh;
+    padding: 70px 0 90px;
+}
+
+.kontak-publik-container {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+/* HEADING */
+
+.kontak-publik-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 45px;
+}
+
+.kontak-publik-label {
+    display: inline-block;
+    color: #08785c;
+    background: #e8f4ed;
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.kontak-publik-heading h1 {
+    color: #18342b;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 43px);
+    margin: 0 0 14px;
+    font-weight: 700;
+}
+
+.kontak-publik-heading p {
+    color: #68756f;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* INTRO */
+
+.kontak-publik-intro {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 27px 30px;
+    background: #08785c;
+    border-radius: 18px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px rgba(8, 120, 92, 0.12);
+}
+
+.kontak-intro-icon {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border-radius: 16px;
+    font-size: 27px;
+}
+
+.kontak-publik-intro h2 {
+    color: #fff;
+    font-size: 21px;
+    margin: 0 0 7px;
+    font-weight: 700;
+}
+
+.kontak-publik-intro p {
+    color: rgba(255,255,255,0.85);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* GRID */
+
+.kontak-publik-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.kontak-publik-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e9eee9;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(24,52,43,0.035);
+    transition: 0.25s ease;
+}
+
+.kontak-publik-card:hover {
+    transform: translateY(-4px);
+    border-color: #c9a65b;
+    box-shadow: 0 12px 28px rgba(24,52,43,0.08);
+}
+
+.kontak-card-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f4ed;
+    color: #08785c;
+    border-radius: 15px;
+    font-size: 21px;
+}
+
+.kontak-card-content {
+    min-width: 0;
+}
+
+.kontak-card-content span {
+    display: block;
+    color: #c09b4e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 7px;
+}
+
+.kontak-card-content h3 {
+    color: #18342b;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.kontak-card-content p,
+.kontak-card-content a {
+    color: #65736c;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.kontak-card-content a {
+    display: inline-block;
+    color: #08785c;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.kontak-card-content a:hover {
+    color: #c09b4e;
+}
+
+/* TOMBOL KEMBALI */
+
+.kontak-publik-kembali {
+    display: flex;
+    justify-content: center;
+    margin-top: 42px;
+}
+
+.kontak-publik-kembali a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 23px;
+    border: 1px solid #08785c;
+    border-radius: 30px;
+    color: #08785c;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.kontak-publik-kembali a:hover {
+    background: #08785c;
+    color: #fff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .kontak-publik-section {
+        padding: 48px 0 65px;
+    }
+
+    .kontak-publik-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .kontak-publik-card {
+        padding: 22px;
+    }
+
+    .kontak-publik-intro {
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .kontak-intro-icon {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+        font-size: 22px;
+    }
+
+    .kontak-publik-intro h2 {
+        font-size: 17px;
+    }
+
+    .kontak-publik-heading p {
+        font-size: 13px;
+    }
+}

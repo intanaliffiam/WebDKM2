@@ -1,0 +1,387 @@
+
+/* =========================================
+   ADMIN - KONTAK MASJID
+   Theme: Emerald, Gold, White
+========================================= */
+
+.kontak-page,
+.kontak-page * {
+    box-sizing: border-box;
+}
+
+.kontak-page {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 28px 30px 36px;
+    color: #183b30;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.kontak-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.kontak-eyebrow {
+    display: inline-block;
+    color: #b58d3e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin-bottom: 8px;
+}
+
+.kontak-heading h2 {
+    color: #183b30;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 750;
+    line-height: 1.35;
+    margin: 0 0 7px;
+}
+
+.kontak-heading p {
+    color: #849189;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* =========================================
+   ALERT
+========================================= */
+
+.kontak-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 17px;
+    margin-bottom: 19px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.kontak-alert > i {
+    font-size: 16px;
+    margin-top: 2px;
+}
+
+.kontak-alert.success {
+    color: #08785c;
+    background: #eaf6ef;
+    border: 1px solid #d5ecdd;
+}
+
+.kontak-alert.error {
+    color: #bd3f3f;
+    background: #fff1f0;
+    border: 1px solid #f5d9d7;
+}
+
+.kontak-alert p {
+    margin: 3px 0;
+}
+
+.kontak-alert ul {
+    margin: 5px 0 0;
+    padding-left: 18px;
+}
+
+/* =========================================
+   CARD
+========================================= */
+
+.kontak-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e6ede8;
+    border-radius: 15px;
+    padding: 24px 25px;
+    margin-bottom: 19px;
+    box-shadow: 0 4px 16px rgba(23, 59, 44, 0.035);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.kontak-card:hover {
+    border-color: #dce8df;
+    box-shadow: 0 6px 20px rgba(23, 59, 44, 0.05);
+}
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.kontak-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 19px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #edf1ed;
+}
+
+.kontak-icon {
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #e9f5ee;
+    color: #08785c;
+    font-size: 18px;
+}
+
+.kontak-card-title {
+    min-width: 0;
+}
+
+.kontak-card-header h3 {
+    color: #183b30;
+    font-size: 15px;
+    font-weight: 750;
+    margin: 0 0 5px;
+}
+
+.kontak-card-header p {
+    color: #89958e;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.kontak-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 19px;
+}
+
+.kontak-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 8px;
+}
+
+.kontak-field.full {
+    grid-column: 1 / -1;
+}
+
+.kontak-field label {
+    color: #35483e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================
+   INPUT & TEXTAREA
+========================================= */
+
+.kontak-field input,
+.kontak-field textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border: 1px solid #dfe8e1;
+    border-radius: 9px;
+    padding: 12px 14px;
+    background: #ffffff;
+    color: #263c31;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.kontak-field input {
+    min-height: 44px;
+}
+
+.kontak-field textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.kontak-field textarea[name="google_maps"] {
+    min-height: 85px;
+}
+
+.kontak-field input:hover,
+.kontak-field textarea:hover {
+    border-color: #b8cfc0;
+}
+
+.kontak-field input:focus,
+.kontak-field textarea:focus {
+    border-color: #08785c;
+    box-shadow: 0 0 0 3px rgba(8, 120, 92, .09);
+}
+
+.kontak-field input::placeholder,
+.kontak-field textarea::placeholder {
+    color: #a3afa7;
+}
+
+.kontak-field small {
+    color: #d33b3b;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.kontak-help {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    color: #89958e;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.kontak-help i {
+    color: #b58d3e;
+    margin-top: 2px;
+}
+
+/* =========================================
+   BUTTON SIMPAN
+========================================= */
+
+.kontak-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 2px 0 5px;
+}
+
+.kontak-save {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 22px;
+    border: 1px solid #08785c;
+    border-radius: 9px;
+    background: #08785c;
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(8, 120, 92, .12);
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.kontak-save:hover {
+    background: #065d48;
+    border-color: #065d48;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(8, 120, 92, .18);
+}
+
+.kontak-save:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+    .kontak-page {
+        padding: 24px 22px 30px;
+    }
+
+    .kontak-card {
+        padding: 21px;
+    }
+
+    .kontak-form-grid {
+        column-gap: 16px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+    .kontak-page {
+        padding: 20px 14px 25px;
+    }
+
+    .kontak-heading {
+        margin-bottom: 19px;
+    }
+
+    .kontak-heading h2 {
+        font-size: 20px;
+    }
+
+    .kontak-heading p {
+        font-size: 12px;
+    }
+
+    .kontak-card {
+        padding: 17px;
+        margin-bottom: 15px;
+        border-radius: 12px;
+    }
+
+    .kontak-card-header {
+        gap: 11px;
+        padding-bottom: 15px;
+        margin-bottom: 17px;
+    }
+
+    .kontak-icon {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+        font-size: 16px;
+    }
+
+    .kontak-card-header h3 {
+        font-size: 14px;
+    }
+
+    .kontak-card-header p {
+        font-size: 11px;
+    }
+
+    .kontak-form-grid {
+        grid-template-columns: 1fr;
+        row-gap: 16px;
+    }
+
+    .kontak-field.full {
+        grid-column: auto;
+    }
+
+    .kontak-field input {
+        min-height: 43px;
+    }
+
+    .kontak-actions {
+        justify-content: stretch;
+    }
+
+    .kontak-save {
+        width: 100%;
+    }
+}

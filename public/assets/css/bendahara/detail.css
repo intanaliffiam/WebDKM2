@@ -1,0 +1,427 @@
+
+/* =====================================
+   HALAMAN DETAIL DONASI
+===================================== */
+
+.detail-donasi-page {
+    padding-bottom: 35px;
+}
+
+/* HEADER DETAIL */
+
+.detail-donasi-page .page-header {
+    margin-bottom: 25px;
+}
+
+.detail-donasi-page .page-header h1 {
+    color: #183c30;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.detail-donasi-page .page-header p {
+    color: #829087;
+    font-size: 14px;
+}
+
+/* TOMBOL KEMBALI */
+
+.detail-donasi-page .btn-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    color: #52665c;
+    background: #edf3ef;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.detail-donasi-page .btn-reset:hover {
+    color: #fff;
+    background: #08785c;
+}
+
+/* KARTU DETAIL */
+
+.detail-donasi-page .content-card {
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e6eee8;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(3, 51, 38, .04);
+}
+
+/* HEADER INFORMASI */
+
+.detail-donasi-page .detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #edf1ee;
+}
+
+.detail-donasi-page .detail-header h2 {
+    color: #183c30;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.detail-donasi-page .detail-header p {
+    color: #829087;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* STATUS DONASI */
+
+.detail-donasi-page .donasi-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.detail-donasi-page .donasi-status.menunggu {
+    color: #a86b00;
+    background: #fff3d9;
+}
+
+.detail-donasi-page .donasi-status.terverifikasi {
+    color: #07834e;
+    background: #e6f6ed;
+}
+
+.detail-donasi-page .donasi-status.ditolak {
+    color: #c0392b;
+    background: #fdecea;
+}
+
+/* GRID INFORMASI */
+
+.detail-donasi-page .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 35px;
+    padding: 28px 0;
+}
+
+.detail-donasi-page .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.detail-donasi-page .detail-item.full {
+    grid-column: 1 / -1;
+}
+
+.detail-donasi-page .detail-item label {
+    color: #87948b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.detail-donasi-page .detail-item strong {
+    color: #35483e;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.detail-donasi-page .detail-item p {
+    color: #52665c;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* NOMINAL DONASI */
+
+.detail-donasi-page .detail-item .nominal {
+    color: #08785c;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* BUKTI TRANSFER */
+
+.detail-donasi-page .proof-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.detail-donasi-page .proof-container img {
+    display: block;
+    max-width: 380px;
+    max-height: 420px;
+    object-fit: contain;
+    background: #f8faf8;
+    border: 1px solid #e2eae4;
+    border-radius: 12px;
+    transition: .2s;
+}
+
+.detail-donasi-page .proof-container img:hover {
+    box-shadow: 0 5px 18px rgba(3, 51, 38, .10);
+}
+
+.detail-donasi-page .proof-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #08785c;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.detail-donasi-page .proof-link:hover {
+    color: #b58a32;
+}
+
+/* TOMBOL PROSES */
+
+.detail-donasi-page .detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #edf1ee;
+    padding-top: 22px;
+}
+
+.detail-donasi-page .donasi-btn-process {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    color: #fff;
+    background: #08785c;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.detail-donasi-page .donasi-btn-process:hover {
+    background: #064b38;
+    transform: translateY(-1px);
+}
+
+/* =====================================
+   MODAL VALIDASI DONASI
+===================================== */
+
+.donasi-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(10, 35, 27, .55);
+    backdrop-filter: blur(3px);
+}
+
+.donasi-modal.show {
+    display: flex;
+}
+
+.donasi-modal-content {
+    width: 100%;
+    max-width: 520px;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .18);
+    animation: modalDonasiMasuk .25s ease;
+}
+
+@keyframes modalDonasiMasuk {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.donasi-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px;
+    border-bottom: 1px solid #edf1ee;
+}
+
+.donasi-modal-header h3 {
+    margin: 0 0 7px;
+    color: #183c30;
+    font-size: 20px;
+}
+
+.donasi-modal-header p {
+    margin: 0;
+    color: #829087;
+    font-size: 13px;
+}
+
+.donasi-modal-close {
+    width: 32px;
+    height: 32px;
+    color: #718078;
+    background: transparent;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.donasi-modal-close:hover {
+    color: #c0392b;
+}
+
+.donasi-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+}
+
+.donasi-modal-body label {
+    margin-top: 5px;
+    color: #52665c;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.donasi-modal-body select,
+.donasi-modal-body textarea {
+    width: 100%;
+    padding: 12px;
+    color: #35483e;
+    background: #fff;
+    border: 1px solid #dfe8e1;
+    border-radius: 9px;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+}
+
+.donasi-modal-body select:focus,
+.donasi-modal-body textarea:focus {
+    border-color: #08785c;
+    box-shadow: 0 0 0 3px rgba(8, 120, 92, .08);
+}
+
+.donasi-modal-body textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.donasi-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 20px 24px;
+    background: #f8faf8;
+}
+
+.donasi-btn-cancel,
+.donasi-btn-save {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.donasi-btn-cancel {
+    color: #52665c;
+    background: #eaf0ec;
+}
+
+.donasi-btn-cancel:hover {
+    background: #dce7df;
+}
+
+.donasi-btn-save {
+    color: #fff;
+    background: #08785c;
+}
+
+.donasi-btn-save:hover {
+    background: #064b38;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 650px) {
+    .detail-donasi-page .content-card {
+        padding: 20px;
+    }
+
+    .detail-donasi-page .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .detail-donasi-page .detail-item.full {
+        grid-column: auto;
+    }
+
+    .detail-donasi-page .detail-header {
+        align-items: flex-start;
+    }
+
+    .detail-donasi-page .proof-container img {
+        max-width: 100%;
+    }
+
+    .detail-donasi-page .detail-actions {
+        justify-content: stretch;
+    }
+
+    .detail-donasi-page .detail-actions button {
+        width: 100%;
+    }
+
+    .donasi-modal-content {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .donasi-modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    .donasi-btn-cancel,
+    .donasi-btn-save {
+        width: 100%;
+    }
+}

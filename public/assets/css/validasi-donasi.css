@@ -1,0 +1,31 @@
+
+/* ========================================
+   AKSI DONASI
+======================================== */
+
+.donasi-action-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.donasi-btn-detail {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 11px;
+    border-radius: 7px;
+    background: #eaf3ef;
+    color: #08785c;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.donasi-btn-detail:hover {
+    background: #dcece3;
+    color: #065e47;
+}

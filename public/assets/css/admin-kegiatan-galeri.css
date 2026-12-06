@@ -1,0 +1,597 @@
+
+/* =========================================
+   ADMIN - KEGIATAN & GALERI
+   MASJID AL-MUJAHIDIN
+========================================= */
+
+/* WRAPPER */
+
+.kg-wrapper {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 26px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+.kg-wrapper *,
+.kg-wrapper *::before,
+.kg-wrapper *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.kg-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.kg-heading-info {
+    min-width: 0;
+}
+
+.kg-eyebrow {
+    display: block;
+    color: #078568;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.kg-heading h2 {
+    color: #183b30;
+    font-size: 25px;
+    line-height: 1.3;
+    font-weight: 750;
+    margin: 0 0 7px;
+}
+
+.kg-heading p {
+    color: #849189;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.kg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 11px 18px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+    white-space: nowrap;
+}
+
+.kg-btn-primary {
+    background: #08785c;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(8, 120, 92, .12);
+}
+
+.kg-btn-primary:hover {
+    background: #065b46;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   ALERT
+========================================= */
+
+.kg-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 17px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.kg-alert-success {
+    background: #eaf6ef;
+    color: #08785c;
+    border: 1px solid #d4ebdc;
+}
+
+.kg-alert-danger {
+    background: #fff1f0;
+    color: #c03932;
+    border: 1px solid #f5d8d5;
+}
+
+.kg-alert ul {
+    margin: 6px 0 0 17px;
+    padding: 0;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.kg-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.kg-stat {
+    min-width: 0;
+    min-height: 84px;
+    padding: 18px 21px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+    border: 1px solid #e7eee9;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(30, 65, 48, .025);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.kg-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(30, 65, 48, .06);
+}
+
+.kg-stat-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.kg-stat-icon.green {
+    background: #e8f4ed;
+    color: #08785c;
+}
+
+.kg-stat-icon.gold {
+    background: #fbf3e3;
+    color: #b58d3e;
+}
+
+.kg-stat-info small {
+    display: block;
+    color: #849189;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.kg-stat-info strong {
+    display: block;
+    color: #183b30;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+/* =========================================
+   SECTION DAFTAR KEGIATAN
+========================================= */
+
+.kg-section {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e7eee9;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(30, 65, 48, .025);
+}
+
+.kg-section-header {
+    min-height: 75px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #edf1ee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.kg-section-header h3 {
+    color: #183b30;
+    font-size: 15px;
+    font-weight: 750;
+    margin: 0 0 5px;
+}
+
+.kg-section-header p {
+    color: #89958e;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.kg-count {
+    flex-shrink: 0;
+    background: #e8f4ed;
+    color: #08785c;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+/* =========================================
+   GRID KARTU
+========================================= */
+
+.kg-grid {
+    padding: 22px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+
+/* =========================================
+   CARD
+========================================= */
+
+.kg-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #e7eee9;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.kg-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(25, 63, 46, .09);
+}
+
+/* =========================================
+   FOTO COVER
+========================================= */
+
+.kg-cover {
+    width: 100%;
+    height: 190px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    background: #edf3ef;
+}
+
+.kg-cover img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .4s ease;
+}
+
+.kg-card:hover .kg-cover img {
+    transform: scale(1.035);
+}
+
+.kg-no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #9aa9a0;
+    font-size: 12px;
+}
+
+.kg-no-image i {
+    font-size: 35px;
+}
+
+.kg-photo-count {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    background: rgba(20, 48, 37, .88);
+    color: #fff;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 650;
+    backdrop-filter: blur(5px);
+}
+
+/* =========================================
+   INFORMASI KARTU
+========================================= */
+
+.kg-card-body {
+    flex: 1;
+    min-width: 0;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+}
+
+.kg-category {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    max-width: 100%;
+    background: #eaf5ee;
+    color: #08785c;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.kg-card-body h4 {
+    color: #183b30;
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.5;
+    margin: 0 0 9px;
+    min-height: 42px;
+
+    display: -webkit-box;
+-webkit-line-clamp: 2;
+line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+
+.kg-description {
+    color: #829087;
+    font-size: 11px;
+    line-height: 1.75;
+    margin: 0 0 15px;
+    min-height: 58px;
+
+    display: -webkit-box;
+-webkit-line-clamp: 3;
+line-clamp: 3;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+
+/* TANGGAL */
+
+.kg-date {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #89958e;
+    font-size: 10px;
+    margin-top: auto;
+    padding-bottom: 14px;
+}
+
+.kg-date i {
+    color: #9aaa9f;
+}
+
+/* =========================================
+   TOMBOL AKSI
+========================================= */
+
+.kg-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-top: 13px;
+    border-top: 1px solid #edf1ee;
+}
+
+.kg-card-actions > a,
+.kg-card-actions > form {
+    flex: 1;
+    min-width: 0;
+}
+
+.kg-card-actions form {
+    margin: 0;
+}
+
+.kg-action {
+    width: 100%;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.kg-edit {
+    background: #fbf3e3;
+    color: #a47c2e;
+}
+
+.kg-edit:hover {
+    background: #f5e8ca;
+    color: #8f6820;
+}
+
+.kg-delete {
+    background: #fff0ef;
+    color: #d34d47;
+}
+
+.kg-delete:hover {
+    background: #ffe1df;
+    color: #b9342e;
+}
+
+.kg-action:hover {
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.kg-empty {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.kg-empty-icon {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 17px;
+    background: #edf5ef;
+    color: #8ca99a;
+    border-radius: 50%;
+    font-size: 28px;
+}
+
+.kg-empty h4 {
+    color: #294438;
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.kg-empty p {
+    max-width: 400px;
+    color: #89958e;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0 auto 20px;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+    .kg-wrapper {
+        padding: 22px 20px 28px;
+    }
+
+    .kg-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 17px;
+    }
+
+    .kg-cover {
+        height: 185px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+    .kg-wrapper {
+        padding: 18px 13px 24px;
+        gap: 18px;
+    }
+
+    .kg-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .kg-heading h2 {
+        font-size: 21px;
+    }
+
+    .kg-heading p {
+        font-size: 12px;
+    }
+
+    .kg-heading .kg-btn {
+        width: 100%;
+    }
+
+    .kg-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .kg-stat {
+        padding: 15px;
+    }
+
+    .kg-grid {
+        grid-template-columns: 1fr;
+        padding: 13px;
+        gap: 15px;
+    }
+
+    .kg-cover {
+        height: 210px;
+    }
+
+    .kg-card-body {
+        padding: 15px;
+    }
+
+    .kg-section-header {
+        padding: 16px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+    .kg-card-actions {
+        gap: 7px;
+    }
+
+    .kg-action {
+        font-size: 10px;
+        padding: 8px 5px;
+    }
+
+    .kg-cover {
+        height: 185px;
+    }
+}
