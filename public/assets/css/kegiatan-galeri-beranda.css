@@ -1,0 +1,473 @@
+
+/* ==========================================
+   KEGIATAN & GALERI - BERANDA PENGUNJUNG
+   Masjid Al-Mujahidin
+========================================== */
+
+.activity-section {
+    position: relative;
+    width: 100%;
+    padding: 75px 0 65px;
+    overflow: hidden;
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            circle at 85% 10%,
+            rgba(214, 170, 65, .12),
+            transparent 30%
+        ),
+        linear-gradient(125deg, #063b2b, #104c39 55%, #073426);
+}
+
+.activity-section .public-container {
+    width: min(1200px, calc(100% - 48px));
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.activity-header {
+    margin-bottom: 35px;
+}
+
+.activity-eyebrow {
+    display: block;
+    color: #e7b53b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.activity-header h2 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.activity-header p {
+    max-width: 650px;
+    margin: 0;
+    color: #d0e0d7;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* NAVIGATION */
+
+.activity-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 22px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.activity-tabs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.activity-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 40px;
+
+    color: #d5e3da;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: .3s ease;
+}
+
+.activity-tab:hover,
+.activity-tab.active {
+    background: #16845d;
+    color: #ffffff;
+}
+
+.activity-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #e7b53b;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: .3s ease;
+}
+
+.activity-all-link:hover {
+    color: #ffffff;
+    gap: 15px;
+}
+
+/* ACTIVITY CARDS */
+
+.activity-media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+.activity-media-card {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.activity-media-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 205px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 13px;
+    background: #174d3a;
+}
+
+.activity-media-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+.activity-media-card:hover .activity-media-image img {
+    transform: scale(1.06);
+}
+
+.activity-media-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.55),
+        transparent 55%
+    );
+    pointer-events: none;
+}
+
+.activity-media-category {
+    position: absolute;
+    left: 13px;
+    bottom: 13px;
+    padding: 8px 13px;
+    border-radius: 30px;
+
+    background: #e7b53b;
+    color: #153c2e;
+
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.activity-photo-count {
+    position: absolute;
+    right: 12px;
+    bottom: 14px;
+
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.activity-photo-count i {
+    margin-right: 4px;
+}
+
+.activity-media-placeholder {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    color: #e7b53b;
+    font-size: 45px;
+}
+
+.activity-media-content {
+    padding-top: 16px;
+}
+
+.activity-media-date {
+    display: block;
+    color: #d6bd7d;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.activity-media-date i {
+    margin-right: 6px;
+}
+
+.activity-media-content h3 {
+    margin: 0 0 9px;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.activity-media-content h3 a {
+    color: inherit;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.activity-media-content h3 a:hover {
+    color: #e7b53b;
+}
+
+.activity-media-content p {
+    margin: 0;
+    color: #c3d5ca;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* EMPTY */
+
+.activity-media-empty {
+    grid-column: 1 / -1;
+    padding: 45px 20px;
+    text-align: center;
+    color: #d0e0d7;
+}
+
+.activity-media-empty i {
+    color: #e7b53b;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.activity-media-empty h3 {
+    color: #ffffff;
+}
+
+/* GALERI FOTO */
+
+.activity-gallery-area {
+    margin-top: 65px;
+    padding-top: 35px;
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.activity-gallery-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.activity-gallery-heading .activity-eyebrow {
+    margin-bottom: 7px;
+}
+
+.activity-gallery-heading h3 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.activity-gallery-heading > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #e7b53b;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.activity-gallery-heading > a:hover {
+    color: #ffffff;
+}
+
+.activity-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.activity-gallery-item {
+    position: relative;
+    display: block;
+    height: 135px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #164b39;
+}
+
+.activity-gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+.activity-gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.activity-gallery-caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 24px 10px 10px;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    background: linear-gradient(transparent, rgba(0,0,0,.8));
+    opacity: 0;
+    transition: .3s ease;
+}
+
+.activity-gallery-item:hover .activity-gallery-caption {
+    opacity: 1;
+}
+
+.activity-gallery-empty {
+    grid-column: 1 / -1;
+    padding: 30px;
+    text-align: center;
+    color: #c3d5ca;
+}
+
+.activity-gallery-empty i {
+    display: block;
+    margin-bottom: 10px;
+    color: #e7b53b;
+    font-size: 28px;
+}
+
+/* FOOTER BUTTON */
+
+.activity-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.activity-footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 14px 28px;
+    border: 1px solid #e7b53b;
+    border-radius: 40px;
+
+    background: #e7b53b;
+    color: #103b2c;
+
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition: .3s ease;
+}
+
+.activity-footer a:hover {
+    background: transparent;
+    color: #e7b53b;
+    transform: translateY(-3px);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .activity-media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .activity-gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .activity-section {
+        padding: 50px 0;
+    }
+
+    .activity-section .public-container {
+        width: calc(100% - 32px);
+    }
+
+    .activity-header h2 {
+        font-size: 29px;
+    }
+
+    .activity-header p {
+        font-size: 13px;
+    }
+
+    .activity-navigation {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .activity-tabs {
+        width: 100%;
+    }
+
+    .activity-tab {
+        padding: 10px 18px;
+        font-size: 12px;
+    }
+
+    .activity-media-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .activity-media-image {
+        height: 220px;
+    }
+
+    .activity-gallery-area {
+        margin-top: 45px;
+    }
+
+    .activity-gallery-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .activity-gallery-heading h3 {
+        font-size: 20px;
+    }
+
+    .activity-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .activity-gallery-item {
+        height: 120px;
+    }
+
+    .activity-footer a {
+        width: 100%;
+        padding: 14px 15px;
+    }
+}

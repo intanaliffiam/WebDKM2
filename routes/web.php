@@ -33,6 +33,7 @@ use App\Http\Controllers\Ketua\LaporanKeuanganController as KetuaLaporanKeuangan
 use App\Http\Controllers\Ketua\LaporanDonasiController;
 use App\Http\Controllers\Ketua\LaporanPeminjamanController;
 
+
 // ========================================
 // HALAMAN UTAMA PENGUNJUNG
 // ========================================
@@ -65,6 +66,45 @@ Route::get('/kontak', [PengunjungController::class, 'kontak'])
 
     Route::get('/laporan-keuangan', [PengunjungController::class, 'laporanKeuangan'])
     ->name('pengunjung.laporan-keuangan');
+    Route::get('/kegiatan-galeri', [PengunjungController::class, 'kegiatanGaleri'])
+    ->name('pengunjung.kegiatan-galeri');
+
+Route::get('/kegiatan-galeri/{kegiatan}', [PengunjungController::class, 'detailKegiatan'])
+    ->name('pengunjung.kegiatan-galeri.detail');
+
+Route::get('/artikel', [PengunjungController::class, 'artikel'])
+    ->name('pengunjung.artikel');
+
+    Route::get('/artikel/{id}', [PengunjungController::class, 'detailArtikel'])
+    ->whereNumber('id')
+    ->name('pengunjung.artikel.detail');
+
+
+// DAFTAR ARTIKEL
+Route::get('/artikel', [PengunjungController::class, 'artikel'])
+    ->name('pengunjung.artikel');
+
+// DETAIL ARTIKEL
+Route::get('/artikel/{id}', [PengunjungController::class, 'detailArtikel'])
+    ->whereNumber('id')
+    ->name('pengunjung.artikel.detail');
+
+
+// ========================================
+// HALAMAN KEGIATAN & GALERI PENGUNJUNG
+// ========================================
+
+Route::get('/kegiatan-galeri', [
+    PengunjungController::class,
+    'kegiatanGaleri'
+])->name('pengunjung.kegiatan-galeri');
+
+// DETAIL KEGIATAN
+Route::get('/kegiatan-galeri/{kegiatan}', [
+    PengunjungController::class,
+    'detailKegiatan'
+])->name('pengunjung.kegiatan-galeri.detail');
+
 
 // ========================================
 // HALAMAN LOGIN

@@ -265,13 +265,13 @@
                     </iframe>
                 </div>
 
-                <a href="{{ $kontak->google_maps }}"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="footer-map-link">
-                    <i class="fa-solid fa-map-location-dot"></i>
-                    Lihat Lokasi
-                </a>
+               <a href="https://www.google.com/maps/search/?api=1&query=-7.1238883%2C108.273132"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="btn-lokasi">
+    <i class="fas fa-map-marked-alt"></i>
+    Lihat Lokasi
+</a>
             @else
                 <div class="footer-map-empty">
                     <i class="fa-solid fa-map-location-dot"></i>

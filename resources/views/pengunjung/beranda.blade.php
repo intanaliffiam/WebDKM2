@@ -1,6 +1,10 @@
 
 @extends('layouts.pengunjung')
 
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/css/kegiatan-galeri-beranda.css') }}">
+@endpush
+
 @section('title', 'Beranda | Masjid Al-Mujahiddin')
 
 @section('content')
@@ -222,107 +226,91 @@
 </section>
 
 
-
 {{-- =====================================
      04. KEGIATAN & GALERI
 ===================================== --}}
 
 <section class="activity-section" id="kegiatan">
+
     <div class="public-container">
 
-        {{-- HEADING --}}
-        <div class="activity-heading">
-            <span class="section-eyebrow">AKTIVITAS MASJID</span>
+        {{-- HEADER --}}
+        <div class="activity-header">
+            <div class="activity-header-text">
+                <span class="activity-eyebrow">AKTIVITAS MASJID</span>
 
-            <h2 class="section-title">
-                Kegiatan <span>& Galeri</span>
-            </h2>
+                <h2>Kegiatan & Galeri</h2>
 
-            <p>
-                Berbagai kegiatan dan aktivitas Masjid Al-Mujahiddin
-                beserta dokumentasi kegiatannya.
-            </p>
+                <p>
+                    Dokumentasi kegiatan, aktivitas, dan kebersamaan
+                    jamaah Masjid Al-Mujahiddin.
+                </p>
+            </div>
         </div>
 
+        {{-- TOMBOL LIHAT SEMUA --}}
+        <div class="activity-navigation">
+            <a href="{{ route('pengunjung.kegiatan-galeri') }}"
+               class="activity-all-link">
+                Lihat Semua Kegiatan & Galeri
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
 
-        {{-- DAFTAR KEGIATAN DAN GALERI --}}
-        <div class="activity-grid">
+        {{-- DAFTAR KEGIATAN --}}
+        <div class="activity-media-grid" id="daftar-kegiatan">
 
-            @forelse($kegiatans as $kegiatan)
+            @forelse($kegiatans->take(3) as $kegiatan)
 
-                <article class="activity-card">
+                <article class="activity-media-card">
 
-                    {{-- INFORMASI KEGIATAN --}}
-                    <div class="activity-info">
-
-                        <div class="activity-meta">
-
-                            <span class="activity-category">
-                                {{ $kegiatan->kategori ?: 'Kegiatan Masjid' }}
-                            </span>
-
-                            <span class="activity-date">
-                                <i class="fa-regular fa-calendar"></i>
-                                {{ $kegiatan->tanggal?->translatedFormat('d F Y') ?? '-' }}
-                            </span>
-
-                        </div>
-
-                        <h3>{{ $kegiatan->judul }}</h3>
-
-                        <p>{{ $kegiatan->deskripsi }}</p>
-
-                    </div>
-
-
-                    {{-- DOKUMENTASI KEGIATAN --}}
-                    <div class="activity-documentation">
-
-                        <div class="documentation-heading">
-
-                            <h4>
-                                <i class="fa-regular fa-images"></i>
-                                Dokumentasi Kegiatan
-                            </h4>
-
-                            <span>
-                                {{ $kegiatan->galleries->count() }} Foto
-                            </span>
-
-                        </div>
+                    <a href="{{ route('pengunjung.kegiatan-galeri', ['tab' => 'kegiatan']) }}"
+                       class="activity-media-image">
 
                         @if($kegiatan->galleries->isNotEmpty())
-
-                            <div class="documentation-grid">
-
-                                @foreach($kegiatan->galleries as $foto)
-
-                                    <div class="documentation-item">
-
-                                        <img
-                                            src="{{ asset('storage/' . $foto->gambar) }}"
-                                            alt="{{ $foto->judul }}"
-                                            loading="lazy"
-                                        >
-
-                                        <div class="documentation-overlay">
-                                            <span>{{ $foto->judul }}</span>
-                                        </div>
-
-                                    </div>
-
-                                @endforeach
-
-                            </div>
-
+                            <img
+                                src="{{ asset('storage/' . $kegiatan->galleries->first()->gambar) }}"
+                                alt="{{ $kegiatan->judul }}"
+                                loading="lazy"
+                            >
                         @else
-
-                            <div class="documentation-empty">
-                                <i class="fa-regular fa-image"></i>
-                                <span>Belum ada dokumentasi foto.</span>
+                            <div class="activity-media-placeholder">
+                                <i class="fa-solid fa-mosque"></i>
                             </div>
-
                         @endif
+
+                        <span class="activity-media-overlay"></span>
+
+                        <span class="activity-media-category">
+                            {{ $kegiatan->kategori ?: 'Kegiatan Masjid' }}
+                        </span>
+
+                        <span class="activity-photo-count">
+                            <i class="fa-regular fa-images"></i>
+                            {{ $kegiatan->galleries->count() }} Foto
+                        </span>
+
+                    </a>
+
+                    <div class="activity-media-content">
+
+                        <span class="activity-media-date">
+                            <i class="fa-regular fa-calendar"></i>
+                            {{ $kegiatan->tanggal?->translatedFormat('d F Y') ?? '-' }}
+                        </span>
+
+                        <h3>
+                            <a href="{{ route('pengunjung.kegiatan-galeri', ['tab' => 'kegiatan']) }}">
+                                {{ $kegiatan->judul }}
+                            </a>
+                        </h3>
+
+                        <p>
+                            {{ \Illuminate\Support\Str::limit(
+                                strip_tags($kegiatan->deskripsi),
+                                105
+                            ) }}
+                        </p>
 
                     </div>
 
@@ -330,13 +318,10 @@
 
             @empty
 
-                <div class="activity-empty">
-                    <i class="fa-solid fa-calendar-xmark"></i>
+                <div class="activity-media-empty">
+                    <i class="fa-regular fa-calendar-xmark"></i>
                     <h3>Belum Ada Kegiatan</h3>
-                    <p>
-                        Informasi kegiatan dan dokumentasi masjid
-                        akan ditampilkan di sini.
-                    </p>
+                    <p>Informasi kegiatan masjid akan ditampilkan di sini.</p>
                 </div>
 
             @endforelse
@@ -344,8 +329,8 @@
         </div>
 
     </div>
-</section>
 
+</section>
 
 
 {{-- =====================================
@@ -353,11 +338,17 @@
 ===================================== --}}
 
 <section class="article-section" id="artikel">
+
     <div class="public-container">
 
+        {{-- HEADING ARTIKEL --}}
         <div class="article-heading">
-            <div>
-                <span class="section-eyebrow">WAWASAN & INFORMASI</span>
+
+            <div class="article-heading-text">
+
+                <span class="section-eyebrow">
+                    WAWASAN & INFORMASI
+                </span>
 
                 <h2 class="section-title">
                     Artikel <span>Terbaru</span>
@@ -367,54 +358,86 @@
                     Temukan informasi, pengetahuan, dan berbagai tulisan
                     islami dari Masjid Al-Mujahiddin.
                 </p>
+
             </div>
+
+            {{-- TOMBOL LIHAT SELURUH ARTIKEL --}}
+            <a href="{{ route('pengunjung.artikel') }}"
+               class="article-view-all">
+
+                Lihat Seluruh Artikel
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
         </div>
 
+
+        {{-- DAFTAR ARTIKEL --}}
         <div class="article-grid">
+
             @forelse($artikels as $artikel)
 
                 <article class="article-card">
 
+                    {{-- GAMBAR ARTIKEL --}}
                     <div class="article-image">
 
                         @if($artikel->gambar)
+
                             <img
                                 src="{{ asset('storage/' . $artikel->gambar) }}"
                                 alt="{{ $artikel->judul }}"
                                 loading="lazy"
                             >
+
                         @else
+
                             <div class="article-placeholder">
                                 <i class="fa-solid fa-book-open"></i>
                                 <span>Artikel Masjid</span>
                             </div>
+
                         @endif
 
                         <span class="article-category">
-                            {{ $artikel->kategori ?: 'Informasi' }}
+                            {{ $artikel->kategori ?: 'Informasi Masjid' }}
                         </span>
+
                     </div>
 
+
+                    {{-- KONTEN ARTIKEL --}}
                     <div class="article-content">
+
                         <div class="article-meta">
 
                             <span>
                                 <i class="fa-regular fa-calendar"></i>
+
                                 {{ $artikel->tanggal_terbit?->translatedFormat('d F Y') ?? '-' }}
                             </span>
 
                             <span>
                                 <i class="fa-regular fa-user"></i>
+
                                 {{ $artikel->penulis ?: 'Admin Masjid' }}
                             </span>
 
                         </div>
 
-                        <h3>{{ $artikel->judul }}</h3>
+                        <h3>
+                            {{ $artikel->judul }}
+                        </h3>
 
                         <p>
-                            {{ \Illuminate\Support\Str::limit(strip_tags($artikel->isi), 130) }}
+                            {{ \Illuminate\Support\Str::limit(
+                                strip_tags($artikel->isi),
+                                130
+                            ) }}
                         </p>
+
                     </div>
 
                 </article>
@@ -422,18 +445,24 @@
             @empty
 
                 <div class="article-empty">
+
                     <i class="fa-solid fa-newspaper"></i>
+
                     <h3>Belum Ada Artikel</h3>
 
                     <p>
-                        Artikel dan informasi masjid akan ditampilkan di sini.
+                        Artikel dan informasi masjid akan ditampilkan
+                        di sini.
                     </p>
+
                 </div>
 
             @endforelse
+
         </div>
 
     </div>
+
 </section>
 
 
